@@ -30,17 +30,27 @@ const bufferToDataUri = (buffer, mimeType) => {
 const uploadMedicineImage = async (fileBuffer, mimeType, inventoryId) => {
   ensureCloudinaryConfigured();
 
-  const uploadResult = await cloudinary.uploader.upload(
-    bufferToDataUri(fileBuffer, mimeType),
-    {
-      folder: CLOUDINARY_FOLDER,
-      resource_type: 'image',
-      public_id: `inventory-${inventoryId}-${randomUUID()}`,
-      overwrite: false
+  try {
+    const uploadResult = await cloudinary.uploader.upload(
+      bufferToDataUri(fileBuffer, mimeType),
+      {
+        folder: CLOUDINARY_FOLDER,
+        resource_type: 'image',
+        public_id: `inventory-${inventoryId}-${randomUUID()}`,
+        overwrite: false,
+        timeout: 20_000
+      }
+    );
+    return uploadResult.secure_url;
+  } catch (error) {
+    if (error?.name === 'TimeoutError' || error?.http_code === 499) {
+      throw new AppError('Image storage did not respond in time. Please try again.', 504);
     }
-  );
-
-  return uploadResult.secure_url;
+    if (error?.http_code === 401 || error?.http_code === 403) {
+      throw new AppError('Image storage rejected the server credentials. Contact the site administrator.', 502);
+    }
+    throw new AppError('Image storage could not upload this file. Try a PNG or JPG image.', 502);
+  }
 };
 
 const uploadPrescriptionImage = async (fileBuffer, mimeType, userId) => {

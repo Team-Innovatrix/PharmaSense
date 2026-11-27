@@ -23,6 +23,7 @@ function VendorMedicineManager() {
 	const [stockDraft, setStockDraft] = useState('');
 	const [filterStatus, setFilterStatus] = useState('all');
 	const [uploadFiles, setUploadFiles] = useState([]);
+	const [uploadError, setUploadError] = useState(null);
 	const [vendorStatus, setVendorStatus] = useState(null); // Set to null to avoid false verified flicker
 	const currencySymbol = getCurrencySymbol(currency);
 	const formatMoney = (value) => formatCurrency(convert(value, 'INR'), currency, true);
@@ -201,6 +202,7 @@ function VendorMedicineManager() {
 		}
 
 		try {
+			setUploadError(null);
 			setUploadingId(selectedMedicine.id);
 			const result = await inventoryService.uploadMedicineImage(selectedMedicine.id, uploadFiles);
 			setMedicines((prev) => prev.map((m) => (
@@ -221,7 +223,7 @@ function VendorMedicineManager() {
 			showSuccess('Medicine images uploaded');
 		} catch (error) {
 			console.error('Failed to upload image', error);
-			showError(error?.response?.data?.message || error.message || 'Failed to upload image');
+			setUploadError({ inventoryId: selectedMedicine.id, message: error?.response?.data?.message || error.message || 'Failed to upload image' });
 		} finally {
 			setUploadingId(null);
 		}
@@ -665,6 +667,9 @@ function VendorMedicineManager() {
 								>
 									{uploadingId === selectedMedicine.id ? 'Uploading...' : 'Upload Images'}
 								</button>
+								{uploadError?.inventoryId === selectedMedicine.id && (
+									<p role="alert">{uploadError.message}</p>
+								)}
 							</div>
 						</div>
 

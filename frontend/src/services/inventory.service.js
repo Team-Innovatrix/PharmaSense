@@ -59,10 +59,19 @@ const inventoryService = {
     const formData = new FormData();
     imageFiles.forEach((file) => formData.append('images', file));
 
-    const response = await axios.post(`${API_URL}/inventory/${inventoryId}/image`, formData, {
-      headers: getAuthHeaders(),
-      validateStatus: (status) => (status >= 200 && status < 300) || status === 413
-    });
+    let response;
+    try {
+      response = await axios.post(`${API_URL}/inventory/${inventoryId}/image`, formData, {
+        headers: getAuthHeaders(),
+        timeout: 35_000,
+        validateStatus: (status) => (status >= 200 && status < 300) || status === 413
+      });
+    } catch (error) {
+      if (error.code === 'ECONNABORTED' || /timeout of 35000ms exceeded/i.test(error.message)) {
+        throw new Error('The upload server did not respond. Refresh the product to check whether the image was saved before retrying.');
+      }
+      throw error;
+    }
 
     if (response.status === 413) {
       throw new Error(IMAGE_UPLOAD_SIZE_MESSAGE);
