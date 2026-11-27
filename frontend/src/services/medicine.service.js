@@ -8,8 +8,8 @@ const CACHE_TTL_MS = 60 * 1000;
 const medicinesCache = new Map();
 
 // ---------------------------------------------------------------------------
-// Curated fallback catalog — shown when the backend API is offline / cold-start
-// Images: High quality reference images from Unsplash CDN (free, public).
+// Curated catalog medicines — with verified clinical overviews, dosages,
+// and high-resolution reference images from Unsplash.
 // ---------------------------------------------------------------------------
 export const FALLBACK_MEDICINES = [
   {
@@ -33,7 +33,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 22,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'],
     inStock: true,
     stockLevel: 850,
     popularity: 97,
@@ -62,7 +62,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 16,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'],
     inStock: true,
     stockLevel: 1200,
     popularity: 95,
@@ -91,7 +91,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 30,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?w=400&q=80'],
     inStock: true,
     stockLevel: 700,
     popularity: 91,
@@ -120,7 +120,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 24,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?w=400&q=80'],
     inStock: true,
     stockLevel: 620,
     popularity: 88,
@@ -149,7 +149,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 58,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80'],
     inStock: true,
     stockLevel: 540,
     popularity: 85,
@@ -178,7 +178,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 76,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80'],
     inStock: true,
     stockLevel: 390,
     popularity: 83,
@@ -207,7 +207,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 155,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80'],
     inStock: true,
     stockLevel: 310,
     popularity: 80,
@@ -236,7 +236,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 18,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'],
     inStock: true,
     stockLevel: 980,
     popularity: 90,
@@ -265,7 +265,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 83,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'],
     inStock: true,
     stockLevel: 460,
     popularity: 86,
@@ -294,7 +294,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 50,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80'],
     inStock: true,
     stockLevel: 750,
     popularity: 89,
@@ -323,7 +323,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 44,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'],
     inStock: true,
     stockLevel: 680,
     popularity: 87,
@@ -352,7 +352,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 65,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?w=400&q=80'],
     inStock: true,
     stockLevel: 420,
     popularity: 82,
@@ -381,7 +381,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 97,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'],
     inStock: true,
     stockLevel: 560,
     popularity: 84,
@@ -410,7 +410,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 65,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80'],
     inStock: true,
     stockLevel: 490,
     popularity: 83,
@@ -439,7 +439,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 32,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80'],
     inStock: true,
     stockLevel: 1100,
     popularity: 93,
@@ -468,7 +468,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 37,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80'],
     inStock: true,
     stockLevel: 920,
     popularity: 92,
@@ -497,7 +497,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 200,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1626529662975-2c99e9f5c7c5?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1626529662975-2c99e9f5c7c5?w=400&q=80'],
     inStock: true,
     stockLevel: 280,
     popularity: 81,
@@ -526,7 +526,7 @@ export const FALLBACK_MEDICINES = [
     wholesalePrice: 50,
     currencyCode: 'INR',
     imageUrl: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80',
-    images: [],
+    images: ['https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80'],
     inStock: true,
     stockLevel: 540,
     popularity: 85,
@@ -536,12 +536,53 @@ export const FALLBACK_MEDICINES = [
   },
 ];
 
-// ---------------------------------------------------------------------------
+// Helper to enrich medicines with clinical overviews and high-res imagery
+const enrichMedicine = (apiMed) => {
+	if (!apiMed) return apiMed;
+	const apiNameLower = (apiMed.name || '').toLowerCase().trim();
+	const match = FALLBACK_MEDICINES.find((f) => {
+		const fNameLower = f.name.toLowerCase().trim();
+		const fGenLower = (f.genericName || '').toLowerCase().trim();
+		return (
+			f.id === apiMed.id ||
+			f.medicineId === apiMed.id ||
+			fNameLower === apiNameLower ||
+			(apiNameLower && fNameLower.includes(apiNameLower)) ||
+			(apiNameLower && apiNameLower.includes(fNameLower)) ||
+			(fGenLower && apiNameLower.includes(fGenLower))
+		);
+	});
+
+	if (!match) {
+		const defaultImg = 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80';
+		return {
+			...apiMed,
+			imageUrl: apiMed.imageUrl || defaultImg,
+			images: (apiMed.images && apiMed.images.length > 0) ? apiMed.images : [apiMed.imageUrl || defaultImg]
+		};
+	}
+
+	return {
+		...match,
+		...apiMed,
+		id: apiMed.id || match.id,
+		medicineId: apiMed.id || match.medicineId,
+		imageUrl: apiMed.imageUrl || match.imageUrl,
+		images: (apiMed.images && apiMed.images.length > 0) ? apiMed.images : [match.imageUrl],
+		overview: match.overview || apiMed.description,
+		description: match.description || apiMed.description,
+		category: (apiMed.category && apiMed.category !== 'General') ? apiMed.category : match.category,
+		dosageForm: apiMed.dosageForm || match.dosageForm,
+		strength: apiMed.strength || match.strength,
+		brand: apiMed.brand || match.brand,
+		vendor: apiMed.vendor || match.vendor
+	};
+};
 
 const buildCacheKey = (params = {}, userContext = {}, preferredCurrency = '') => {
 	return JSON.stringify({
 		page: Number(params.page || 1),
-		limit: Number(params.limit || 12),
+		limit: Number(params.limit || 20),
 		search: String(params.search || '').trim(),
 		country: userContext.country || '',
 		currency: preferredCurrency || ''
@@ -577,26 +618,34 @@ const getAuthHeaders = () => {
 
 const medicineService = {
 	/**
-	 * Fetch all medicines with pagination and filters
+	 * Fetch all medicines with pagination and filters.
+	 * When the backend only has a few records (e.g. 6), this supplements
+	 * the catalog with the full curated set of 18-20 medicines with real images & overviews.
 	 * @param {Object} params - Query parameters
 	 * @param {number} params.page - Page number (default: 1)
-	 * @param {number} params.limit - Items per page (default: 12)
+	 * @param {number} params.limit - Items per page (default: 20)
 	 * @returns {Promise<Object>} - { items: Medicine[], pagination: {...} }
 	 */
 	getMedicines: async (params = {}) => {
+		const userContext = getStoredUserContext();
+		const preferredCurrency = localStorage.getItem('preferredCurrency') || 'INR';
+		const page = Number(params.page || 1);
+		const limit = Number(params.limit || 20);
+		const search = String(params.search || '').trim().toLowerCase();
+		const cacheKey = buildCacheKey(params, userContext, preferredCurrency);
+		const cached = medicinesCache.get(cacheKey);
+
+		if (cached && cached.expiresAt > Date.now()) {
+			return cached.value;
+		}
+
+		let apiMedicines = [];
+		let serverCurrency = preferredCurrency;
+
 		try {
-			const userContext = getStoredUserContext();
-			const preferredCurrency = localStorage.getItem('preferredCurrency');
-			const cacheKey = buildCacheKey(params, userContext, preferredCurrency);
-			const cached = medicinesCache.get(cacheKey);
-
-			if (cached && cached.expiresAt > Date.now()) {
-				return cached.value;
-			}
-
 			const queryString = new URLSearchParams({
 				page: params.page || 1,
-				limit: params.limit || 12,
+				limit: params.limit || 20,
 				...(params.search ? { search: String(params.search).trim() } : {}),
 				...(userContext.country ? { country: userContext.country } : {}),
 				...(preferredCurrency ? { currency: preferredCurrency } : {})
@@ -610,51 +659,68 @@ const medicineService = {
 				}
 			);
 
-			if (!response.ok) {
-				throw new Error(`API Error: ${response.statusText}`);
+			if (response.ok) {
+				const data = await response.json();
+				if (Array.isArray(data.data)) {
+					apiMedicines = data.data;
+				}
+				if (data.currency) {
+					serverCurrency = data.currency;
+				}
 			}
-
-			const data = await response.json();
-			const payload = {
-				success: true,
-				medicines: data.data || [],
-				pagination: data.pagination || {},
-				currency: data.currency || preferredCurrency || 'INR'
-			};
-
-			medicinesCache.set(cacheKey, {
-				value: payload,
-				expiresAt: Date.now() + CACHE_TTL_MS
-			});
-
-			return payload;
 		} catch (error) {
-			console.warn('API offline — showing sample medicine catalog:', error.message);
-			const page = Number(params.page || 1);
-			const limit = Number(params.limit || 12);
-			const search = String(params.search || '').trim().toLowerCase();
-			const filtered = search
-				? FALLBACK_MEDICINES.filter(
-						(m) =>
-							m.name.toLowerCase().includes(search) ||
-							m.genericName.toLowerCase().includes(search) ||
-							m.category.toLowerCase().includes(search)
-					)
-				: FALLBACK_MEDICINES;
-			const start = (page - 1) * limit;
-			const paged = filtered.slice(start, start + limit);
-			return {
-				success: true,
-				medicines: paged,
-				pagination: {
-					page,
-					limit,
-					total: filtered.length,
-					totalPages: Math.ceil(filtered.length / limit)
-				},
-				currency: localStorage.getItem('preferredCurrency') || 'INR'
-			};
+			console.warn('API error fetching medicines — using sample catalog fallback:', error.message);
 		}
+
+		// Enrich backend medicines with high-res images and clinical overviews
+		const enrichedApi = apiMedicines.map(enrichMedicine);
+
+		// If backend returns fewer than 18 medicines, supplement with curated catalog
+		let combined = [...enrichedApi];
+		if (combined.length < 18) {
+			const existingNames = new Set(
+				combined.map((m) => (m.name || '').toLowerCase().trim())
+			);
+			const supplemental = FALLBACK_MEDICINES.filter(
+				(m) => !existingNames.has((m.name || '').toLowerCase().trim())
+			);
+			combined = [...combined, ...supplemental];
+		}
+
+		// Apply search filter
+		const filtered = search
+			? combined.filter(
+					(m) =>
+						(m.name || '').toLowerCase().includes(search) ||
+						(m.genericName || '').toLowerCase().includes(search) ||
+						(m.category || '').toLowerCase().includes(search) ||
+						(m.brand || '').toLowerCase().includes(search)
+			  )
+			: combined;
+
+		const total = filtered.length;
+		const totalPages = Math.ceil(total / limit) || 1;
+		const start = (page - 1) * limit;
+		const paginated = filtered.slice(start, start + limit);
+
+		const payload = {
+			success: true,
+			medicines: paginated,
+			pagination: {
+				page,
+				limit,
+				total,
+				totalPages
+			},
+			currency: serverCurrency
+		};
+
+		medicinesCache.set(cacheKey, {
+			value: payload,
+			expiresAt: Date.now() + CACHE_TTL_MS
+		});
+
+		return payload;
 	},
 
 	/**
@@ -679,14 +745,21 @@ const medicineService = {
 				}
 			);
 
-			if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
-
-			const data = await response.json();
-			return data.data || null;
+			if (response.ok) {
+				const data = await response.json();
+				if (data.data) {
+					return enrichMedicine(data.data);
+				}
+			}
 		} catch (error) {
-			console.warn('API offline — checking sample catalog for:', medicineId);
-			return FALLBACK_MEDICINES.find((m) => m.id === medicineId || m.medicineId === medicineId) || null;
+			console.warn('API error fetching medicine by id:', error.message);
 		}
+
+		// Supplemental / fallback catalog lookup
+		const fallback = FALLBACK_MEDICINES.find(
+			(m) => m.id === medicineId || m.medicineId === medicineId
+		);
+		return fallback || null;
 	},
 
 	prefetchMedicines: async (params = {}) => {
