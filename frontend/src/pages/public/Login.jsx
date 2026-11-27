@@ -77,7 +77,9 @@ function Login() {
 	const handleWorkspaceRedirect = (result, selectedRole) => {
 		const targetRole = result.user.role === 'ADMIN' ? 'ADMIN' : (selectedRole || result.user.role);
 
-		if (targetRole === 'VENDOR') {
+		if (targetRole === 'ADMIN') {
+			navigate('/admin/dashboard', { replace: true });
+		} else if (targetRole === 'VENDOR') {
 			navigate('/vendor/dashboard');
 		} else {
 			navigate('/customer/dashboard');

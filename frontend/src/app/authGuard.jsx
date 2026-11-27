@@ -64,15 +64,20 @@ function AuthGuard({ children, requiredRole, requireCompleteProfile = false }) {
 
 	// If not authenticated, redirect to login
 	if (!authenticated) {
-		return <Navigate to="/login" replace />;
+		return <Navigate to={requiredRole === 'ADMIN' ? '/login?role=ADMIN' : '/login'} replace />;
 	}
 
 	// Check role if required
 	const userRoles = user?.availableRoles || [user?.role];
-	const hasAccess = !requiredRole || userRoles.includes(requiredRole);
+	const hasAccess = requiredRole === 'ADMIN'
+		? user?.role === 'ADMIN'
+		: !requiredRole || userRoles.includes(requiredRole);
 
 	if (!hasAccess) {
 		// Redirect to appropriate dashboard based on user's primary role
+		if (user.role === 'ADMIN') {
+			return <Navigate to="/admin/dashboard" replace />;
+		}
 		if (user.role === 'VENDOR') {
 			return <Navigate to="/vendor/dashboard" replace />;
 		}

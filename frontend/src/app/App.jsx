@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import './App.css';
 
 // Context providers
@@ -12,6 +12,7 @@ import { CurrencyProvider } from '../context/CurrencyContext';
 // Layout components
 import AppShell from '../components/layout/AppShell';
 import VendorLayout from '../components/layout/VendorLayout';
+import AdminLayout from '../components/layout/AdminLayout';
 import AnimatedBackground from '../components/layout/AnimatedBackground';
 import ChatbotFloatingButton from '../components/layout/ChatbotFloatingButton';
 import ChatbotPanel from '../components/layout/ChatbotPanel';
@@ -59,6 +60,22 @@ import VendorCommunication from '../pages/vendor/Communication';
 import VendorSettings from '../pages/vendor/Settings';
 import VendorDemandForecasting from '../pages/vendor/DemandForecasting';
 import { useUser } from '../context/UserContext';
+
+import AdminDashboard from '../pages/admin/Dashboard';
+import AdminUsers from '../pages/admin/Users';
+import AdminVendors from '../pages/admin/Vendors';
+import AdminOrders from '../pages/admin/Orders';
+import AdminPayouts from '../pages/admin/Payouts';
+import AdminReports from '../pages/admin/Reports';
+import AdminCatalog from '../pages/admin/Catalog';
+import AdminInventory from '../pages/admin/Inventory';
+import AdminPrescriptions from '../pages/admin/Prescriptions';
+import AdminReturnsRefunds from '../pages/admin/ReturnsRefunds';
+import AdminSupportTickets from '../pages/admin/SupportTickets';
+import AdminDisputes from '../pages/admin/Disputes';
+import AdminCompliance from '../pages/admin/Compliance';
+import AdminNotifications from '../pages/admin/Notifications';
+import AdminSettings from '../pages/admin/Settings';
 
 // Load canonical primitives after legacy component styles.
 import '../styles/theme.css';
@@ -234,8 +251,29 @@ function App() {
                                             </AuthGuard>
                                         } />
 
-                                        {/* Admin routes disabled for 30-40% scope - redirect to login */}
-                                        <Route path="/admin/*" element={<Navigate to="/login" replace />} />
+                                        <Route path="/admin" element={
+                                            <AuthGuard requiredRole="ADMIN">
+                                                <AdminLayout><Outlet /></AdminLayout>
+                                            </AuthGuard>
+                                        }>
+                                            <Route index element={<Navigate to="dashboard" replace />} />
+                                            <Route path="dashboard" element={<AdminDashboard />} />
+                                            <Route path="users" element={<AdminUsers />} />
+                                            <Route path="vendors" element={<AdminVendors />} />
+                                            <Route path="orders" element={<AdminOrders />} />
+                                            <Route path="payouts" element={<AdminPayouts />} />
+                                            <Route path="reports" element={<AdminReports />} />
+                                            <Route path="catalog" element={<AdminCatalog />} />
+                                            <Route path="inventory" element={<AdminInventory />} />
+                                            <Route path="prescriptions" element={<AdminPrescriptions />} />
+                                            <Route path="returns-refunds" element={<AdminReturnsRefunds />} />
+                                            <Route path="support-tickets" element={<AdminSupportTickets />} />
+                                            <Route path="disputes" element={<AdminDisputes />} />
+                                            <Route path="compliance" element={<AdminCompliance />} />
+                                            <Route path="notifications" element={<AdminNotifications />} />
+                                            <Route path="settings" element={<AdminSettings />} />
+                                            <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+                                        </Route>
 
                                         {/* Fallback route */}
                                         <Route path="*" element={<Navigate to="/" replace />} />
