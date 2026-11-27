@@ -1,6 +1,9 @@
 import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || '/api';
+// Leave room for multipart headers below Vercel's request-body limit.
+const MAX_IMAGE_UPLOAD_BYTES = 4_000_000;
+const IMAGE_UPLOAD_SIZE_MESSAGE = 'Images must be 4 MB or less in total per upload. Resize the images or upload fewer at a time.';
 
 if (!import.meta.env.VITE_API_URL) {
   console.warn("Frontend is falling back to localhost; check Vercel environment variables.");
@@ -47,21 +50,23 @@ const inventoryService = {
   },
 
   uploadMedicineImage: async (inventoryId, files) => {
-    const formData = new FormData();
-    const imageFiles = Array.isArray(files) ? files : [files];
+    const imageFiles = (Array.isArray(files) ? files : [files]).slice(0, 4).filter(Boolean);
+    const totalBytes = imageFiles.reduce((sum, file) => sum + file.size, 0);
+    if (totalBytes > MAX_IMAGE_UPLOAD_BYTES) {
+      throw new Error(IMAGE_UPLOAD_SIZE_MESSAGE);
+    }
 
-    imageFiles.slice(0, 4).forEach((file) => {
-      if (file) {
-        formData.append('images', file);
-      }
-    });
+    const formData = new FormData();
+    imageFiles.forEach((file) => formData.append('images', file));
 
     const response = await axios.post(`${API_URL}/inventory/${inventoryId}/image`, formData, {
-      headers: {
-        ...getAuthHeaders(),
-        'Content-Type': 'multipart/form-data'
-      }
+      headers: getAuthHeaders(),
+      validateStatus: (status) => (status >= 200 && status < 300) || status === 413
     });
+
+    if (response.status === 413) {
+      throw new Error(IMAGE_UPLOAD_SIZE_MESSAGE);
+    }
 
     if (!response.data?.success) {
       throw new Error(response.data?.message || 'Failed to upload medicine image');

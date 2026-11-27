@@ -14,6 +14,8 @@ In Vercel Project Settings → Build and Deployment:
 
 Keep existing production environment variables, including DATABASE_URL and JWT_SECRET. Do not put these values in source files or frontend variables. Redeploy the latest main commit after saving project settings.
 
+For product images, set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in the backend project's Production environment variables and redeploy. Keep each upload batch at 4 MB or less to fit within Vercel's request limit.
+
 Database migration/import commands are separate operational actions; the build configuration does not run them on every deployment.
 
 ## Frontend: med-broker-frontend

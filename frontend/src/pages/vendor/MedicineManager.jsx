@@ -125,7 +125,7 @@ function VendorMedicineManager() {
 					finalImageUrl = uploadResult.imageUrl || null;
 				} catch (uploadError) {
 					console.error('Failed to upload initial images', uploadError);
-					showError('Medicine added but image upload failed');
+					showError(`Medicine added. ${uploadError.message || 'Image upload failed.'}`);
 				}
 			}
 
@@ -221,7 +221,7 @@ function VendorMedicineManager() {
 			showSuccess('Medicine images uploaded');
 		} catch (error) {
 			console.error('Failed to upload image', error);
-			showError(error?.response?.data?.message || 'Failed to upload image');
+			showError(error?.response?.data?.message || error.message || 'Failed to upload image');
 		} finally {
 			setUploadingId(null);
 		}

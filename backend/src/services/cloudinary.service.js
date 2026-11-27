@@ -1,3 +1,4 @@
+const { randomUUID } = require('node:crypto');
 const cloudinary = require('cloudinary').v2;
 const { getEnv } = require('../config/env');
 const { AppError } = require('../utils/errors');
@@ -34,8 +35,8 @@ const uploadMedicineImage = async (fileBuffer, mimeType, inventoryId) => {
     {
       folder: CLOUDINARY_FOLDER,
       resource_type: 'image',
-      public_id: `inventory-${inventoryId}-${Date.now()}`,
-      overwrite: true
+      public_id: `inventory-${inventoryId}-${randomUUID()}`,
+      overwrite: false
     }
   );
 
