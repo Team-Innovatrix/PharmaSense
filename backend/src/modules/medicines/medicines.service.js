@@ -231,10 +231,9 @@ module.exports = {
 
   getMedicineById: async (inventoryId, query = {}, viewerContext = {}) => {
     const viewerCurrency = resolveViewerCurrency({ query, viewerContext });
-    const exchangeRateRecord = await getLatestRates(BASE_CURRENCY);
 
     const inventory = await prisma.inventory.findUnique({
-      where: { id: inventoryId },
+      where: { id: inventoryId, ...DEFAULT_INVENTORY_WHERE },
       select: {
         id: true,
         quantity: true,
@@ -262,6 +261,7 @@ module.exports = {
       throw new NotFoundError('Medicine not found');
     }
 
+    const exchangeRateRecord = await getLatestRates(BASE_CURRENCY);
     return {
       currency: viewerCurrency,
       item: mapInventoryToCatalogMedicine(inventory, viewerCurrency, exchangeRateRecord)

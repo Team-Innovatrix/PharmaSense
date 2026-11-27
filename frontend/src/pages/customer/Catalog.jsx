@@ -37,7 +37,6 @@ function Catalog() {
   const { showSuccess, showError } = useNotification();
   const { currency: userCurrency, exchangeRates } = useCurrency();
   const [viewerCurrency, setViewerCurrency] = useState(userCurrency || "INR");
-  const [demoMode, setDemoMode] = useState(false);
   const [apiPagination, setApiPagination] = useState({
     totalPages: 1,
     total: 0,
@@ -86,7 +85,6 @@ function Catalog() {
         });
 
         if (result.success) {
-          setDemoMode(Boolean(result.isDemo));
           dispatch({
             type: CATALOG_ACTIONS.SET_MEDICINES,
             payload: result.medicines,
@@ -256,15 +254,8 @@ function Catalog() {
   ]);
 
   // API-driven pagination to avoid double-slicing already paginated results.
-  const totalPages = demoMode
-    ? Math.max(1, Math.ceil(filteredMedicines.length / itemsPerPage))
-    : apiPagination.totalPages;
-  const visibleMedicines = demoMode
-    ? filteredMedicines.slice(
-        (currentPage - 1) * itemsPerPage,
-        currentPage * itemsPerPage,
-      )
-    : filteredMedicines;
+  const totalPages = apiPagination.totalPages;
+  const visibleMedicines = filteredMedicines;
 
   const getStockStatusTone = (medicine) => {
     if (!medicine.inStock) return "out";
@@ -699,16 +690,6 @@ function Catalog() {
 
           {/* ===== RIGHT SECTION: MEDICINES LISTING ===== */}
           <section className={styles.mainContent}>
-            {demoMode && (
-              <div className={styles.demoNotice} role="status">
-                <strong>Demo catalog</strong>
-                <p>
-                  Browse example medicines from the imported dataset. Prices and
-                  product details need review. These listings are not available
-                  for purchase.
-                </p>
-              </div>
-            )}
             <div className={styles.resultsHeaderCompact}>
               <div>
                 <h2 className={styles.resultsTitle}>

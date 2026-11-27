@@ -60,4 +60,4 @@ See [the import report](data/med-broker-complete/IMPORT_REPORT.md) for actual da
 
 ## Read-only catalog preview
 
-The shopper catalog now falls back to an explicitly labeled demo view when real-stock search returns no matches. `GET /api/medicines/demo?limit=100&search=...` and `/api/medicines/demo/:id` provide public read-only previews from the imported Medicine rows. These responses always set `isDemo=true`, `purchasable=false`, `inStock=false`, stockLevel=0, and no operational vendor/inventory ID. INR paise are converted to INR amounts once. The browser filters and paginates all 80 preview rows; detail pages suppress verification claims and use demo labels. The cart service independently rejects inactive/draft or synthetic medicines, even for direct API calls. The normal purchasable-stock endpoint remains unchanged in its draft exclusion.
+The imported sample records are available through the admin dataset tooling. Public catalog searches return published, active inventory from verified vendors.

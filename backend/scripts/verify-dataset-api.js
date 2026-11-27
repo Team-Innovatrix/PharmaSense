@@ -12,7 +12,7 @@ const db=new PrismaClient();
  const token=jwt.sign({id:admin.id},process.env.JWT_SECRET,{expiresIn:'60s'});
  const get=async(path,authenticated=true)=>{
   const r=await fetch(base+path,{headers:authenticated?{Authorization:`Bearer ${token}`}:{}});
-  const body=await r.json();return {status:r.status,body};
+  const body=r.headers.get("content-type")?.includes("application/json")?await r.json():null;return {status:r.status,body};
  };
  const blocked=await get('/api/admin/datasets/medicine-demo',false);assert.equal(blocked.status,401);
  const summary=await get('/api/admin/datasets/medicine-demo');assert.equal(summary.status,200);assert.equal(summary.body.data.counts.demand_history,4176);assert.equal(summary.body.data.publiclyPurchasable,false);
@@ -22,8 +22,9 @@ const db=new PrismaClient();
  }
  const demand=await get('/api/admin/datasets/medicine-demo/demand?sku=MED-0001&vendorCode=V001&limit=100');assert.equal(demand.status,200);assert.equal(demand.body.data.length,24);assert.equal(Number(demand.body.data[0].price),107);
  const orders=await get('/api/admin/datasets/medicine-demo/orders');assert.equal(orders.status,200);assert.equal(orders.body.pagination.total,150);assert.equal(orders.body.isDemo,true);
- const preview=await get('/api/medicines/demo?limit=100',false);assert.equal(preview.status,200);assert.equal(preview.body.data.length,80);assert(preview.body.data.every(m=>m.isDemo&&!m.inStock&&!m.purchasable));
- const previewDetail=await get('/api/medicines/demo/'+preview.body.data[0].id,false);assert.equal(previewDetail.status,200);assert.equal(previewDetail.body.data.retailPrice,100);
+ for (const path of ['/api/medicines/demo?limit=100', '/api/medicines/demo/' + catalog.body.data[0].id, '/api/medicines/' + catalog.body.data[0].id]) {
+  assert.equal((await get(path,false)).status,404);
+ }
  const publicResult=await get('/api/medicines?search=MED-0001',false);assert.equal(publicResult.status,200);assert.equal(publicResult.body.data.length,0);
  assert.equal(await db.medicine.count({where:{meta:{path:['dataset','id'],equals:DATASET_ID},status:'DRAFT',isActive:false}}),80);
  console.log('PASS dataset admin API, catalog searches, pagination, demand ordering, synthetic orders, and public isolation');

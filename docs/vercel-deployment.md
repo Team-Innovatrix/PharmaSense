@@ -22,4 +22,4 @@ Keep its existing frontend configuration. If its Root Directory is repository ro
 
 ## Verification
 
-After the backend deployment reports Ready, check `/health` for a connected database and `/api/medicines/demo` for the public read-only catalog. Verify sign-in with an existing account; never use a production payment as a deployment smoke test.
+After the backend deployment reports Ready, check `/health` for a connected database and `/api/medicines` for the public catalog. Verify sign-in with an existing account; never use a production payment as a deployment smoke test.
