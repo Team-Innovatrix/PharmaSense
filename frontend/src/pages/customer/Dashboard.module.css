@@ -67,8 +67,8 @@
 
 .statBadges {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.4rem;
 	width: 100%;
 	margin-top: 1.4rem;
 }
@@ -77,8 +77,9 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 0.4rem;
-	padding: 1rem 0.8rem;
+	justify-content: center;
+	gap: 0.35rem;
+	padding: 0.75rem 0.15rem;
 	border-radius: var(--radius-md);
 	background: rgba(124, 58, 237, 0.08);
 	border: 1px solid rgba(124, 58, 237, 0.14);
@@ -88,14 +89,21 @@
 	font-size: 1.25rem;
 	font-weight: 700;
 	color: var(--primary);
+	line-height: 1.65rem;
+	white-space: nowrap;
+}
+
+.badgeType {
+	font-size: 0.76rem;
 }
 
 .badgeLabel {
-	font-size: 0.75rem;
+	font-size: 0.63rem;
 	color: var(--text-secondary);
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.03em;
+	white-space: nowrap;
 }
 
 .profileActions {
@@ -848,15 +856,6 @@
 
 	.profileEmail {
 		font-size: 0.85rem;
-	}
-
-	.statBadges {
-		grid-template-columns: repeat(3, 1fr);
-		gap: 0.8rem;
-	}
-
-	.badge {
-		padding: 0.9rem 0.7rem;
 	}
 
 	.profileActions {

@@ -20,9 +20,12 @@ function CustomerDashboard() {
 	const [loadingOrders, setLoadingOrders] = useState(true);
 	const currencyCode = currency || user?.preferredCurrency || 'INR';
 	const formatPrice = (value) => formatCurrency(convertPrice(value, 'INR', currencyCode, exchangeRates), currencyCode, true);
-	const savedAddress = user?.customer
-		? `${user.customer.address || ''}, ${user.customer.city || ''}, ${user.customer.state || ''} ${user.customer.zipCode || ''}`
-		: 'No saved address';
+	const { address, city, state, zipCode } = user?.customer || {};
+	const region = [state, zipCode].filter(Boolean).join(' ');
+	const savedAddress = [address, city, region]
+		.map((part) => part?.trim())
+		.filter(Boolean)
+		.join(', ') || 'No saved address';
 	const displayName = user?.customer?.fullName || user?.email || 'Customer';
 	const buyerType = user?.customer?.buyerType || 'RETAIL';
 
@@ -196,7 +199,7 @@ function CustomerDashboard() {
 								<span className={styles.badgeLabel}>In Cart</span>
 							</div>
 							<div className={styles.badge}>
-								<span className={styles.badgeValue}>{buyerType}</span>
+								<span className={`${styles.badgeValue} ${styles.badgeType}`}>{buyerType === 'WHOLESALE' ? 'Wholesale' : 'Retail'}</span>
 								<span className={styles.badgeLabel}>Type</span>
 							</div>
 						</div>
