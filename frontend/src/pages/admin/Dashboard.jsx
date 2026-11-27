@@ -301,7 +301,7 @@ const AdminDashboard = () => {
             </section>
 
             <section className="admin-dash-panel">
-                <h2>Recently Payments</h2>
+                <h2>Recent Payments</h2>
                 <div className="admin-recent-grid">
                     {transactions.filter(t => t.type === 'PAYOUT').length > 0 ? (
                         transactions.filter(t => t.type === 'PAYOUT').slice(0, 3).map((payment) => (

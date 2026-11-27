@@ -5,7 +5,7 @@ import authService from '../../services/auth.service';
 import { useUser } from '../../context/UserContext';
 import Avatar from '../common/Avatar';
 import './WorkspaceNavigation.css';
-import { Home, Settings, Pill, ShoppingCart, Package, CheckCircle, CreditCard, Search, LogOut, User, Menu, X } from 'lucide-react';
+import { Home, Settings, Pill, ShoppingCart, Package, CheckCircle, CreditCard, Search, LogOut, User, Menu, X, ChevronDown} from 'lucide-react';
 
 function TopNav() {
 	const navigate = useNavigate();
@@ -354,12 +354,12 @@ function TopNav() {
 												name={user?.customer?.fullName}
 												size={36}
 											/>
-											<span style={styles.profileChevron}>v</span>
+											<ChevronDown size={14} style={styles.profileChevron} />
 										</>
 									) : (
 										<>
 											<User size={20} strokeWidth={1.5} />
-											<span style={styles.profileChevron}>v</span>
+											<ChevronDown size={14} style={styles.profileChevron} />
 										</>
 									)}
 								</button>

@@ -116,6 +116,7 @@ const mapInventoryToCatalogMedicine = (inventory, viewerCurrencyCode, exchangeRa
     name: inventory.medicine.name,
     category: 'General',
     composition: inventory.medicine.description || inventory.medicine.name,
+    description: inventory.medicine.description || null,
     brand: inventory.vendor.companyName || 'Unknown Brand',
     dosageForm: 'Tablet',
     retailPrice,

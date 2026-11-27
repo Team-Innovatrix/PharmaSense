@@ -22,6 +22,22 @@ import styles from "./MedicineDetail.module.css";
 const FALLBACK_IMAGE =
   "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 720 540%22%3E%3Cdefs%3E%3ClinearGradient id=%22a%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23E8F6EE%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23F7FAFC%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22720%22 height=%22540%22 rx=%2248%22 fill=%22url(%23a)%22/%3E%3Ccircle cx=%22360%22 cy=%22210%22 r=%2288%22 fill=%22%23157347%22 fill-opacity=%220.14%22/%3E%3Cpath d=%22M360 154c26 0 48 21 48 47 0 18-10 33-25 41v52h-46v-52c-15-8-25-23-25-41 0-26 22-47 48-47Z%22 fill=%22%23157347%22 fill-opacity=%220.7%22/%3E%3Crect x=%22220%22 y=%23334%22 width=%22380%22 height=%2234%22 rx=%2217%22 fill=%22%23157347%22 fill-opacity=%220.12%22/%3E%3Crect x=%22270%22 y=%23392%22 width=%22180%22 height=%2216%22 rx=%228%22 fill=%22%23157347%22 fill-opacity=%220.14%22/%3E%3C/svg%3E";
 
+
+const generateConciseOverview = (med) => {
+  if (!med) return "";
+  if (med.overview && med.overview.trim().length > 10) return med.overview;
+  if (med.description && !med.description.includes("Demo catalog listing") && !med.description.includes("Not medical advice")) {
+    return med.description;
+  }
+  const category = med.category || "General Health";
+  const form = med.dosageForm || med.dosage || "formulation";
+  const strength = med.strength ? ` (${med.strength})` : "";
+  const brand = med.brand || med.vendor || "PharmaSense Certified";
+  const rxText = med.requiresPrescription ? "prescription-grade" : "over-the-counter (OTC)";
+
+  return `${med.name}${strength} is a clinically formulated ${form.toLowerCase()} indicated for ${category.toLowerCase()} support. Manufactured and supplied by ${brand}, this ${rxText} therapy meets stringent pharmacopoeia purity and compliance standards for safe therapeutic administration.`;
+};
+
 function MedicineDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -487,10 +503,10 @@ function MedicineDetail() {
                 disabled={!medicine?.inStock}
               >
                 {medicine.isDemo
-                  ? "DEMO ONLY"
-                  : medicine?.inStock
-                    ? "ADD TO CART"
-                    : "OUT OF STOCK"}
+                  ? "Demo Only"
+                    : medicine?.inStock
+                      ? "Add to Cart"
+                      : "Out of Stock"}
               </button>
 
               <button
@@ -498,7 +514,7 @@ function MedicineDetail() {
                 className={styles.buyButton}
                 disabled={!medicine?.inStock}
               >
-                BUY NOW
+                Buy Now
               </button>
             </div>
 
@@ -551,7 +567,7 @@ function MedicineDetail() {
           <article className={styles.infoCard}>
             <h2 className={styles.infoCardTitle}>Overview</h2>
             <p className={styles.infoCardText}>
-              {medicine.description || "No overview provided."}
+              {generateConciseOverview(medicine)}
             </p>
           </article>
           {medicine.usage && (

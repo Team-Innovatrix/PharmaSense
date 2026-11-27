@@ -307,7 +307,7 @@ Upload
 <h3>Identity & Compliance</h3>
 </div>
 <div className={styles.gridTwo}>
-<div className={styles.metaItem}><span>Buyer Type</span><strong>{formData.buyerType}</strong></div>
+<div className={styles.metaItem}><span>Buyer Type</span><strong>{formData.buyerType === 'WHOLESALE' ? 'Wholesale' : 'Retail'}</strong></div>
 <div className={styles.metaItem}><span>KYC Status</span><strong>Verified</strong></div>
 <div className={styles.metaItem}><span>Prescription Consent</span><strong>Enabled</strong></div>
 <div className={styles.metaItem}><span>Account Status</span><strong>Active</strong></div>

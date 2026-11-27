@@ -256,7 +256,7 @@ function CustomerDashboard() {
 						<h1 className={styles.workspaceTitle}>Your Pharmacy Dashboard</h1>
 						<p className={styles.workspaceText}>Track orders, review purchases, and manage your medicines from a calm, organized workspace.</p>
 						<div className={styles.heroChips}>
-							<span className={styles.heroChip}>Buyer: {buyerType}</span>
+							<span className={styles.heroChip}>Buyer: {buyerType === 'WHOLESALE' ? 'Wholesale' : 'Retail'}</span>
 							<span className={styles.heroChip}>Currency: {currencyCode}</span>
 							<span className={styles.heroChip}>{metrics.activeOrders.length} open of {metrics.totalOrders} total</span>
 						</div>
@@ -382,7 +382,7 @@ function CustomerDashboard() {
 
 					<div className={styles.purchasesList}>
 						{loadingOrders ? (
-							<div className={`${styles.purchaseItem} card`}>Loading recent purchases...</div>
+							<div className={`${styles.purchaseItem} card`}>Loading recent orders...</div>
 						) : metrics.recentOrders.length === 0 ? (
 							<div className={`${styles.purchaseItem} card`}>No orders placed yet.</div>
 						) : (
