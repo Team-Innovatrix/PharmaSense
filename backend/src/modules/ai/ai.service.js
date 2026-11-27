@@ -65,7 +65,7 @@ const SYMPTOM_KEYWORDS = [
   'rash',  'hives','eczema','fungal infection','ringworm',
   'dry skin','skin irritation',
   'vomiting',  'heartburn','indigestion',
-  'diarrhea',   'fatigue',
+  'diarrhea', 'diarrhoea', 'stuffy nose', 'itchy skin', 'insect bites', 'fatigue',
   'weakness',  'dizziness',
   'vertigo',  'insomnia',  'heat headache',
   'seasonal viral',
@@ -77,7 +77,11 @@ const SYMPTOM_KEYWORDS = [
 const SYMPTOM_ALIASES = {
   'running nose': 'runny nose',
   'body ache': 'body pain',
-  'muscle pain': 'body pain'
+  'muscle pain': 'body pain',
+  'diarrhoea': 'diarrhea',
+  'stuffy nose': 'nasal congestion',
+  'itchy skin': 'skin irritation',
+  'insect bites': 'skin irritation'
 };
 
 const GREETING_PATTERNS = [
@@ -105,6 +109,9 @@ const tokenize = (value) =>
     .filter(Boolean);
 
 const toSet = (arr) => new Set(arr || []);
+
+const matchesPhrase = (tokens, phrase) =>
+  ` ${tokens.join(' ')} `.includes(` ${tokenize(phrase).join(' ')} `);
 
 const cosineSimilarity = (a, b) => {
   if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length || !a.length) {
@@ -144,11 +151,11 @@ const hasRedFlags = (text) => {
 };
 
 const extractSymptoms = (text) => {
-  const normalized = String(text || '').toLowerCase();
+  const tokens = tokenize(text);
   const found = new Set();
 
   SYMPTOM_KEYWORDS.forEach((symptom) => {
-    if (normalized.includes(symptom)) {
+    if (matchesPhrase(tokens, symptom)) {
       found.add(symptom);
     }
   });
@@ -158,7 +165,7 @@ const extractSymptoms = (text) => {
     for (const symptom of doc.metadata?.symptoms || []) {
       const normalizedSymptom = String(symptom || '').toLowerCase().trim();
       if (!normalizedSymptom) continue;
-      if (normalized.includes(normalizedSymptom)) {
+      if (matchesPhrase(tokens, normalizedSymptom)) {
         found.add(normalizedSymptom);
       }
     }
@@ -485,32 +492,23 @@ const createLLMReply = async ({ userMessage, retrievedDocs, symptoms, products, 
   }
 };
 
-const mapToProducts = async ({ retrievedDocs, symptoms, buyerType = 'RETAIL', preferredCurrency = null }) => {
-  const keywordSet = new Set();
-  retrievedDocs.forEach((doc) => {
-    (doc.metadata?.productKeywords || []).forEach((keyword) => keywordSet.add(String(keyword).toLowerCase()));
-  });
-
-  symptoms.forEach((symptom) => keywordSet.add(symptom));
-
-  const keywords = [...keywordSet].slice(0, 8);
-
-  const queryTerms = toSet([
-    ...keywords,
-    ...symptoms,
-    ...tokenize(retrievedDocs.map((doc) => doc.content).join(' '))
-  ]);
-
-  const whereOr = keywords.map((keyword) => ({
-    medicine: {
-      OR: [
-        { name: { contains: keyword, mode: 'insensitive' } },
-        { description: { contains: keyword, mode: 'insensitive' } },
-        { category: { contains: keyword, mode: 'insensitive' } },
-        { brand: { contains: keyword, mode: 'insensitive' } }
-      ]
+const mapToProducts = async ({ message, symptoms, buyerType = 'RETAIL', preferredCurrency = null }) => {
+  const symptomSet = new Set(symptoms);
+  const messageTokens = tokenize(message);
+  const keywords = new Set();
+  for (const { metadata } of knowledgeBase) {
+    const matchesSymptom = metadata?.symptoms?.some((symptom) => symptomSet.has(SYMPTOM_ALIASES[symptom] || symptom));
+    for (const keyword of metadata?.productKeywords || []) {
+      if (matchesSymptom || matchesPhrase(messageTokens, keyword)) keywords.add(keyword);
     }
-  }));
+  }
+  if (!keywords.size) return [];
+
+  const whereOr = [...keywords].flatMap((keyword) => [
+    { name: { contains: keyword, mode: 'insensitive' } },
+    { category: { contains: keyword, mode: 'insensitive' } },
+    { brand: { contains: keyword, mode: 'insensitive' } }
+  ]);
 
   const inventoryItems = await prisma.inventory.findMany({
     where: {
@@ -518,9 +516,10 @@ const mapToProducts = async ({ retrievedDocs, symptoms, buyerType = 'RETAIL', pr
       isActive: true,
       medicine: {
         isActive: true,
-        status: 'PUBLISHED'
+        status: 'PUBLISHED',
+        OR: whereOr
       },
-      ...(whereOr.length ? { OR: whereOr } : {})
+      vendor: { verificationStatus: 'VERIFIED' }
     },
     include: {
       medicine: true,
@@ -539,29 +538,20 @@ const mapToProducts = async ({ retrievedDocs, symptoms, buyerType = 'RETAIL', pr
 
   const rankedItems = inventoryItems
     .map((item) => {
-      const searchable = `${item.medicine?.name || ''} ${item.medicine?.description || ''} ${item.medicine?.category || ''} ${item.medicine?.brand || ''}`;
-      const medicineTokens = toSet(tokenize(searchable));
-
+      const nameTokens = tokenize(item.medicine.name);
+      const categoryTokens = tokenize(item.medicine.category);
+      const brandTokens = tokenize(item.medicine.brand);
       let relevance = 0;
-      queryTerms.forEach((term) => {
-        if (medicineTokens.has(term)) {
+      for (const keyword of keywords) {
+        if (matchesPhrase(nameTokens, keyword) || matchesPhrase(brandTokens, keyword)) {
+          relevance += 3;
+        } else if (matchesPhrase(categoryTokens, keyword)) {
           relevance += 1;
         }
-      });
-
-      if (keywords.some((kw) => (item.medicine?.name || '').toLowerCase().includes(kw))) {
-        relevance += 3;
       }
-
-      if (symptoms.some((symptom) => (item.medicine?.description || '').toLowerCase().includes(symptom))) {
-        relevance += 2;
-      }
-
-      // Keep stock as a weak tiebreaker, not a primary ranking signal.
-      relevance += Math.min(2, Math.floor((item.quantity || 0) / 100));
-
       return { item, relevance };
     })
+    .filter(({ relevance }) => relevance > 0)
     .sort((a, b) => {
       if (b.relevance !== a.relevance) return b.relevance - a.relevance;
       if ((b.item.medicine?.updatedAt?.getTime?.() || 0) !== (a.item.medicine?.updatedAt?.getTime?.() || 0)) {
@@ -579,13 +569,6 @@ const mapToProducts = async ({ retrievedDocs, symptoms, buyerType = 'RETAIL', pr
   // Pass 1: prioritize category diversity so every condition does not return the same few medicines.
   for (const item of rankedItems) {
     if (uniqueInventoryItems.length >= 5) break;
-
-    const searchable = `${item.medicine?.name || ''} ${item.medicine?.description || ''} ${item.medicine?.category || ''} ${item.medicine?.brand || ''}`;
-    const medicineTokens = toSet(tokenize(searchable));
-    const hasRelevantMatch = !queryTerms.size || [...queryTerms].some((term) => medicineTokens.has(term));
-    if (!hasRelevantMatch) {
-      continue;
-    }
 
     if (seenMedicineIds.has(item.medicine.id)) {
       continue;
@@ -694,11 +677,8 @@ const chatWithRag = async ({ message, sessionId, context = {}, user }) => {
   const session = await getSessionState(activeSessionId);
 
   const extractedSymptoms = extractSymptoms(message);
-
-
+  if (extractedSymptoms.length) session.symptoms = new Set(extractedSymptoms);
   await rememberMessage(session, 'user', message);
-
-  extractedSymptoms.forEach((symptom) => session.symptoms.add(symptom));
 
   if (hasRedFlags(message)) {
     const reply = 'Your symptoms may indicate a medical emergency. Please seek urgent in-person medical care or call emergency services immediately.';
@@ -719,7 +699,9 @@ const chatWithRag = async ({ message, sessionId, context = {}, user }) => {
 
   const buyerType = user?.customer?.buyerType || context?.buyerType || 'RETAIL';
   const preferredCurrency = normalizeCurrencyCode(context?.preferredCurrency) || normalizeCurrencyCode(user?.preferredCurrency) || null;
-  const products = await mapToProducts({ retrievedDocs, symptoms, buyerType, preferredCurrency });
+  const isIntakeFollowUp = /\b((?:\d+|one|two|three|four|five|six|seven|a few)\s+(hours?|days?|weeks?|years?)|yesterday|since|mild|moderate|severe|adult|child)\b/i.test(message);
+  const productSymptoms = extractedSymptoms.length || isIntakeFollowUp ? symptoms : [];
+  const products = await mapToProducts({ message, symptoms: productSymptoms, buyerType, preferredCurrency });
 
   const requiresIntake = symptoms.length < 2;
   const generated = await createLLMReply({userMessage:message,retrievedDocs,symptoms,products,history:session.messages.slice(0,-1)});

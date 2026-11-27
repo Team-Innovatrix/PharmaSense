@@ -14,7 +14,7 @@
     "content": "For common cold symptoms like runny nose, mild sore throat, or dry cough, supportive medicines and hydration may help. Persistent breathing issues require urgent evaluation.",
     "metadata": {
       "symptoms": ["cough", "cold", "sore throat", "runny nose", "nasal congestion"],
-      "productKeywords": ["cough syrup", "cetirizine", "levocetirizine", "lozenge", "grilinctus", "ascoril", "sinarest"],
+      "productKeywords": ["cough syrup", "lozenge", "grilinctus", "ascoril", "sinarest"],
       "rx": false,
       "followUp": "Is your cough dry or with mucus? How many days have you had symptoms?"
     }
@@ -24,7 +24,7 @@
     "content": "For acidity, heartburn and mild indigestion, antacid or PPI products may provide temporary relief. Recurrent vomiting, blood in stool, or severe abdominal pain are red flags.",
     "metadata": {
       "symptoms": ["acidity", "heartburn", "indigestion", "gas", "bloating"],
-      "productKeywords": ["antacid", "pantoprazole", "omeprazole", "gelusil", "digene", "eno", "hifenac"],
+      "productKeywords": ["antacid", "antacids", "calcium carbonate", "pantoprazole", "omeprazole", "gelusil", "digene", "eno", "hifenac"],
       "rx": false,
       "followUp": "Do symptoms worsen after meals or at night? How frequent are they?"
     }
@@ -44,7 +44,7 @@
     "content": "For mild loose motions or diarrhea, oral rehydration and probiotics help. Avoid if there is blood in stool, high fever, or severe dehydration.",
     "metadata": {
       "symptoms": ["diarrhea", "loose motion", "stomach upset"],
-      "productKeywords": ["ors", "electral", "probiotic", "racecadotril", "loperamide", "norflox"],
+      "productKeywords": ["ors", "oral rehydration salts", "electral", "probiotic", "racecadotril", "loperamide", "norflox"],
       "rx": false,
       "followUp": "How many days have you had loose motions? Is there blood or mucus in stool?"
     }
@@ -104,7 +104,7 @@
     "content": "For sinus congestion and headache, saline nasal drops, steam inhalation and decongestants can provide relief.",
     "metadata": {
       "symptoms": ["sinus", "nasal congestion", "blocked nose"],
-      "productKeywords": ["sinarest", "o trivin", "nasivion", "steam inhalation"],
+      "productKeywords": ["saline nasal spray", "sodium chloride", "sinarest", "o trivin", "nasivion", "steam inhalation"],
       "rx": false,
       "followUp": "Do you have facial pain or headache along with it?"
     }
@@ -697,7 +697,7 @@
     "content": "Nasal irritation due to dryness or allergies may improve with saline sprays and hydration.",
     "metadata": {
       "symptoms": ["nasal irritation", "dry nose", "blocked nose"],
-      "productKeywords": ["saline nasal spray", "o trivin", "nasivion"],
+      "productKeywords": ["saline nasal spray", "sodium chloride", "o trivin", "nasivion"],
       "rx": false,
       "followUp": "Do you also have sneezing or nasal congestion?"
     }
